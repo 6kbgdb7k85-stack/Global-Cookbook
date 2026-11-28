@@ -102,9 +102,10 @@ function App() {
       </Backdrop>
       <Container
         maxWidth={"100%"}
-        sx={(theme)=>({
+        sx={(theme) => ({
           backgroundColor: theme.palette.background.default,
           minHeight: "100dvh",
+          padding: "0 !important",
         })}
       >
         <Box sx={{ flexGrow: 1, mb: "1rem" }}>
@@ -152,16 +153,18 @@ function App() {
             message={alert.message}
           />
         ))}
-        <Outlet
-          context={{
-            user,
-            setUser,
-            getSession,
-            session,
-            addAlert,
-            addRemoveLoading,
-          }}
-        />
+        <Box sx={{padding:"1rem"}}>
+          <Outlet
+            context={{
+              user,
+              setUser,
+              getSession,
+              session,
+              addAlert,
+              addRemoveLoading,
+            }}
+          />
+        </Box>
       </Container>
     </ThemeProvider>
   );
