@@ -101,14 +101,17 @@ function App() {
         <CircularProgress color="inherit" />
       </Backdrop>
       <Container
-        maxWidth={"100%"}
+        maxWidth={"fixed"}
         sx={(theme) => ({
           backgroundColor: theme.palette.background.default,
-          minHeight: "100dvh",
+          height:"100dvh",
+          minHeight: 0,
           padding: "0 !important",
+          display:"flex",
+          flexDirection:"column",
+          overflow:"hidden"
         })}
       >
-        <Box sx={{ flexGrow: 1, mb: "1rem" }}>
           <AppBar position="static">
             <Toolbar>
               <Typography
@@ -145,15 +148,15 @@ function App() {
               )}
             </Toolbar>
           </AppBar>
-        </Box>
-        {alerts.map((alert) => (
+        
+        <Box sx={{ padding: ".5rem", flexGrow: 1, overflow:"auto" }}>
+          {alerts.map((alert) => (
           <AlertWrapper
             key={"alert-" + alert.id}
             severity={alert.severity}
             message={alert.message}
           />
         ))}
-        <Box sx={{padding:"1rem"}}>
           <Outlet
             context={{
               user,
@@ -164,6 +167,23 @@ function App() {
               addRemoveLoading,
             }}
           />
+        </Box>
+        <Box
+          sx={(theme) => ({
+            width: "100%",
+            backgroundColor: theme.palette.primary.main,
+            borderTop:"1px solid black"
+          })}
+        >
+          <Typography
+            align="center"
+            variant="h6"
+            sx={(theme) => ({
+              color: theme.palette.getContrastText(theme.palette.primary.main),
+            })}
+          >
+            &copy; 2026 Nathan Baggs
+          </Typography>
         </Box>
       </Container>
     </ThemeProvider>
