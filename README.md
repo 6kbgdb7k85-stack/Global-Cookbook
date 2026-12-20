@@ -35,6 +35,6 @@
 - ~~UserProfile Component~~
 - ~~Search Recipes~~
 - ~~prevent blocked user from adding comments~~
-- Styling
-- ability to change password
-- ability to change username
+- ~~Styling~~
+- ~~ability to change password~~
+- ~~ability to change username~~
