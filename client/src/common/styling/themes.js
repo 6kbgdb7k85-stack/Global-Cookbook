@@ -2,22 +2,20 @@ import { createTheme } from "@mui/material";
 
 const cookbookOptions = {
   palette: {
-    mode: "light",
+    mode: 'light',
     primary: {
-      main: "#7189a6",
+      main: '#34394f',
     },
     secondary: {
-      main: "#a99bb8",
+      main: '#7f91ad',
+    },
+    background: {
+      default: '#f5f0e7',
     },
     text: {
-      primary: "#26364a",
-      secondary: "#647184",
-      disabled: "#a8afb8",
-    },
-    divider: "#d8d0c4",
-    background: {
-      default: "#f7f3ea",
-      paper: "#fffdf8",
+      primary: '#292a32',
+      secondary: '#77736f',
+      disabled: '#aaa6a1',
     },
   },
 };
