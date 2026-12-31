@@ -49,6 +49,13 @@ export default function RecipeView() {
   } = useFetch(`recipes/${recipeId}`);
 
   const {
+    response: deleteRecipeResponse,
+    loading: deleteRecipeLoading,
+    setError: setRecipeDeleteError,
+    runFetch: deleteRecipe
+  } = useFetch(`recipes/${recipeId}`,'DELETE',false)
+
+  const {
     response: createRecipeResponse,
     loading: createRecipeLoading,
     error: createRecipeError,
@@ -85,6 +92,10 @@ export default function RecipeView() {
     addRemoveLoading("create-recipe",createRecipeLoading)
   },[createRecipeLoading])
 
+  useEffect(()=>{
+    addRemoveLoading("delete-recipe",deleteRecipeLoading)
+  },[deleteRecipeLoading])
+
   useEffect(() => {
     if (user && !recipeId) {
       setRecipe((prevRecipe) => ({
@@ -102,11 +113,18 @@ export default function RecipeView() {
 
   useEffect(() => {
     if (recipeResponse) {
+      console.log(recipeResponse)
       setRecipe(recipeResponse);
       setEdit(false);
       setRecipeError(null);
     }
   }, [recipeResponse]);
+
+  useEffect(()=>{
+    if(deleteRecipeResponse){
+      navigate("/")
+    }
+  },[deleteRecipeResponse])
 
   useEffect(() => {
     if (recipeError?.field_error) {
@@ -182,8 +200,7 @@ export default function RecipeView() {
 
   function handleDelete(e) {
     if (e.target.name == "confirm") {
-      updateRecipe({ method: "DELETE" });
-      navigate("/");
+      deleteRecipe()
     }
     setDialogOpen(false);
   }
