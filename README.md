@@ -16,6 +16,11 @@
         - these accounts will have correctly formatted nonsense data
 - python3 app.py
 
+# Running server tests
+- cd server
+- pipenv install
+- pipenv run pytest
+
 # Features
 - create account and manage settings
 - upload and view recipes

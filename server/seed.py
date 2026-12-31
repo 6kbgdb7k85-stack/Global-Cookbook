@@ -1,6 +1,7 @@
 import random as r
 from datetime import datetime
 from app import app
+from config import db
 from models import *
 
 from faker import Faker
@@ -8,6 +9,8 @@ from faker import Faker
 fake = Faker()
 
 with app.app_context():
+
+    db.create_all()
 
     User.query.delete()
     Recipe.query.delete()
